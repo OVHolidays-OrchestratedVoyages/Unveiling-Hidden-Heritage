@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unveiling Hidden Heritage — OV Holidays</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0E0C0A;
+      --cream: #FDFBF7;
+      --warm: #F7F3EC;
+      --rule: #E2DBD0;
+      --gold: #B8955A;
+      --mid: #6B6560;
+      /* Legacy aliases — keep backward compat */
+      --blue-deep: #0E0C0A;
+      --blue-mid: #6B6560;
+      --blue-light: #6B6560;
+      --cream-dark: #F7F3EC;
+      --cream-light: #FDFBF7;
+      --text-dark: #0E0C0A;
+      --text-mid: #6B6560;
+      --text-light: #9A9490;
+      --white: #ffffff;
+      --gold-light: #CFA96E;
+      --gold-dark: #9A7740;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-serif: 'Cormorant Garamond', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/bh-hero.jpg') center center / cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,15,12,0.50) 0%,
+        rgba(10,15,12,0.30) 45%,
+        rgba(10,15,12,0.75) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 820px;
+    }
+    .hero-logo {
+      width: 180px;
+      margin-bottom: 28px;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 7vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 10px;
+    }
+    .hero-ref {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.50);
+      text-transform: uppercase;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .hero-scroll span { display: block; width: 1px; height: 50px; background: rgba(255,255,255,0.4); margin: 0 auto; animation: scrollline 2s ease-in-out infinite; }
+    @keyframes scrollline { 0%,100%{opacity:0.3;transform:scaleY(0.5);transform-origin:top;} 50%{opacity:1;transform:scaleY(1);} }
+
+    /* ── NAV ── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--blue-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sticky-nav::-webkit-scrollbar { display: none; }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 18px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-item .nav-date { font-size: 16px; font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1; margin-bottom: 4px; color: rgba(255,255,255,0.7); }
+    .nav-item:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+    .nav-item:hover .nav-date { color: var(--gold-light); }
+
+    /* ── INTRO ── */
+    .intro-section {
+      background: var(--white);
+      padding: 80px 24px 70px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .container-wide { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .intro-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--text-dark);
+    }
+    .intro-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .intro-divider::before, .intro-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--cream-dark);
+    }
+    .intro-divider span {
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    /* ── OVERVIEW TABLE ── */
+    .overview-section {
+      background: var(--cream-dark);
+      padding: 70px 24px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      color: var(--blue-deep);
+      margin-bottom: 8px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 40px; }
+
+    .itinerary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .itinerary-table th {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,0.85);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 14px 18px;
+      text-align: left;
+    }
+    .itinerary-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      vertical-align: top;
+      color: var(--text-mid);
+    }
+    .itinerary-table tr:nth-child(even) td { background: rgba(255,255,255,0.5); }
+    .itinerary-table tr:last-child td { border-bottom: none; }
+    .td-date { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--blue-deep); white-space: nowrap; }
+    .td-location { font-weight: 600; font-size: 12px; letter-spacing: 0.5px; color: var(--blue-mid); }
+    .td-activity { line-height: 1.5; }
+    .td-hotel { font-weight: 500; }
+    .td-meals {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .meal-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .meal-b { background: var(--cream-dark); color: var(--blue-deep); }
+    .meal-d { background: var(--blue-deep); color: var(--white); }
+    .meal-ai { background: var(--gold); color: var(--white); }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights-section {
+      background: var(--blue-deep);
+      padding: 70px 24px;
+      color: var(--white);
+    }
+    .highlights-section .section-title { color: var(--white); }
+    .highlights-section .section-label { color: var(--gold); }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-top: 40px;
+    }
+    .highlight-item {
+      background: var(--blue-deep);
+      padding: 24px 28px;
+    }
+    .highlight-text { font-size: 13px; font-weight: 400; letter-spacing: 0.3px; line-height: 1.6; color: rgba(255,255,255,0.85); display:block; }
+
+    /* ── DAY CARDS ── */
+    .days-section { padding: 0; }
+    .day-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .day-card:nth-child(even) { direction: rtl; }
+    .day-card:nth-child(even) > * { direction: ltr; }
+    .day-image {
+      background: var(--blue-mid) center/cover no-repeat;
+      min-height: 420px;
+    }
+    .day-content {
+      background: var(--white);
+      padding: 60px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .day-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      font-weight: 300;
+      line-height: 0.8;
+      color: var(--cream-dark);
+      margin-bottom: 8px;
+      letter-spacing: -4px;
+    }
+    .day-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .day-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 400;
+      color: var(--blue-deep);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .day-meals {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .day-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+    .day-body {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+    .day-body p { margin-bottom: 14px; }
+    .day-body p:last-child { margin-bottom: 0; }
+    .day-body strong { color: var(--text-dark); font-weight: 600; }
+    .travel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--cream-dark);
+      border-left: 3px solid var(--gold);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+    .travel-info span { display: flex; align-items: center; gap: 8px; }
+    .hotel-block {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--blue-deep);
+      color: var(--white);
+      border-radius: 0;
+    }
+    .hotel-block .hotel-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .hotel-block .hotel-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; }
+    .hotel-block .hotel-room { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px; letter-spacing: 0.5px; }
+
+    .note-block {
+      background: var(--cream-dark);
+      border: 1px solid rgba(184,151,106,0.25);
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 12.5px;
+      color: var(--text-mid);
+      font-style: italic;
+      line-height: 1.65;
+    }
+    .optional-tag {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 3px 8px;
+      margin-bottom: 8px;
+      font-style: normal;
+    }
+
+        /* ── NOTES ── */
+    .notes-section {
+      background: var(--white);
+      padding: 70px 24px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .note-card {
+      padding: 28px 28px;
+      background: var(--cream);
+      border-top: 3px solid var(--blue-deep);
+    }
+    .note-card-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--blue-deep); margin-bottom: 10px; }
+    .note-card-text { font-size: 13px; line-height: 1.7; color: var(--text-mid); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--blue-deep);
+      padding: 50px 24px 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-logo { width: 140px; margin: 0 auto 20px; filter: brightness(0) invert(1); opacity: 0.7; display: block; }
+    .footer-text { font-size: 11px; letter-spacing: 2px; line-height: 2; }
+    .footer-gold { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .day-card { grid-template-columns: 1fr; }
+      .day-card:nth-child(even) { direction: ltr; }
+      .day-image { min-height: 280px; order: -1 !important; }
+      .day-content { padding: 36px 24px; }
+      .day-number { font-size: 80px; }
+      .itinerary-table { display: block; overflow-x: auto; }
+      .hero-logo { width: 140px; }
+      .nav-item { padding: 12px 12px; }
+      .nav-item .nav-date { font-size: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .intro-section { padding: 50px 20px; }
+      .overview-section, .highlights-section, .route-section, .notes-section { padding: 50px 20px; }
+      .day-content { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-brand" style="margin-bottom:20px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="76" height="76" style="display:block;margin:0 auto 8px;">
+        <circle cx="80" cy="80" r="74" fill="none" stroke="#FDFBF7" stroke-width="2"/>
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#FDFBF7" stroke-width="0.5"/>
+        <ellipse cx="80" cy="78" rx="38" ry="40" fill="none" stroke="#FDFBF7" stroke-width="4.5"/>
+        <path d="M 62,44 L 80,112 L 98,44" fill="none" stroke="#FDFBF7" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="square"/>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">A Bhutan Journey</p>
+    <h1 class="hero-title">Unveiling Hidden Heritage</h1>
+    <p class="hero-subtitle">11 Nights · 12 Days · Bhutan</p>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <span></span>
+  </div>
+</section>
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a href="#day1" class="nav-item"><span class="nav-date">01</span>Paro</a>
+    <a href="#day2" class="nav-item"><span class="nav-date">02–03</span>Haa</a>
+    <a href="#day3" class="nav-item"><span class="nav-date">03–04</span>Thimphu</a>
+    <a href="#day4" class="nav-item"><span class="nav-date">05–07</span>Gangtey</a>
+    <a href="#day5" class="nav-item"><span class="nav-date">08–09</span>Punakha</a>
+    <a href="#day6" class="nav-item"><span class="nav-date">10–11</span>Paro</a>
+    <a href="#day7" class="nav-item"><span class="nav-date">12</span>Departure</a>
+  </div>
+</nav>
+<section class="intro-section">
+  <div class="container">
+    <p class="section-label">Welcome to the Hidden Kingdom</p>
+    <p class="intro-text">
+      Beyond Bhutan's well-trodden paths lies a world few ever witness — remote valleys where ancient traditions breathe unchanged, sacred forests where wildlife moves in silence, and mountain passes where prayer flags carry the hopes of a kingdom skyward. This twelve-day journey unveils the hidden layers of the Thunder Dragon's heritage.
+    </p>
+    <div class="intro-divider"><span>✦</span></div>
+    <p class="intro-text">
+      From the fortress gates of Paro to the whispered legends of Haa Valley — one of Bhutan's last truly off-the-beaten-path destinations — through the spiritual capital of Thimphu, the sweeping meadows of Gangtey, and the sacred rivers of Punakha, before the iconic pilgrimage to Tiger's Nest closes the journey with transcendence.
+    </p>
+  </div>
+</section>
+<section class="overview-section" id="overview">
+  <div class="container-wide">
+    <p class="section-label">At a Glance</p>
+    <h2 class="section-title">Itinerary <em>Outline</em></h2>
+    <p class="section-sub">11 Nights · 12 Days · Bhutan</p>
+    <table class="itinerary-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Activity</th>
+          <th>Location</th>
+          <th>Hotel</th>
+          <th>Meals</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-date">Day 01</span></td>
+          <td class="td-activity">Arrival Paro · Rinpung Dzong</td>
+          <td><span class="td-location">Paro</span></td>
+          <td class="td-hotel">Amankora Paro</td>
+          <td><span class="td-meals"><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 02</span></td>
+          <td class="td-activity">Chelela Pass · Hike to Haa Valley · SANGWA Camp</td>
+          <td><span class="td-location">Haa</span></td>
+          <td class="td-hotel">SANGWA Camp</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 03</span></td>
+          <td class="td-activity">Natural Dyeing &amp; Weaving · Transfer to Thimphu</td>
+          <td><span class="td-location">Thimphu</span></td>
+          <td class="td-hotel">Amankora Thimphu</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 04</span></td>
+          <td class="td-activity">Third King's Memorial · Buddha Dordenma · Trails · Nunnery</td>
+          <td><span class="td-location">Thimphu</span></td>
+          <td class="td-hotel">Amankora Thimphu</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 05</span></td>
+          <td class="td-activity">Dochula Pass · Lamperi Park · Chimi Lhakhang · Gangtey</td>
+          <td><span class="td-location">Gangtey</span></td>
+          <td class="td-hotel">Amankora Gangtey</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 06</span></td>
+          <td class="td-activity">Longtay Trail Hike · Jigche La Pass</td>
+          <td><span class="td-location">Gangtey</span></td>
+          <td class="td-hotel">Amankora Gangtey</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 07</span></td>
+          <td class="td-activity">Gangtey Monastery · Nature Trail · Taphu Monastery</td>
+          <td><span class="td-location">Gangtey</span></td>
+          <td class="td-hotel">Amankora Gangtey</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 08</span></td>
+          <td class="td-activity">Transfer to Punakha · Suspension Bridge · Punakha Dzong</td>
+          <td><span class="td-location">Punakha</span></td>
+          <td class="td-hotel">Amankora Punakha</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 09</span></td>
+          <td class="td-activity">Khamsum Monastery Hike · River Rafting · Bike</td>
+          <td><span class="td-location">Punakha</span></td>
+          <td class="td-hotel">Amankora Punakha</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 10</span></td>
+          <td class="td-activity">Transfer to Paro · Lungchutse Monastery Hike</td>
+          <td><span class="td-location">Paro</span></td>
+          <td class="td-hotel">Amankora Paro</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 11</span></td>
+          <td class="td-activity">Tiger's Nest Trek · Tara Monastery · Sacred Cave</td>
+          <td><span class="td-location">Paro</span></td>
+          <td class="td-hotel">Amankora Paro</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></span></td>
+        </tr>
+        <tr>
+          <td><span class="td-date">Day 12</span></td>
+          <td class="td-activity">Departure from Paro</td>
+          <td><span class="td-location">—</span></td>
+          <td class="td-hotel">On Board</td>
+          <td><span class="td-meals"><span class="meal-badge meal-b">B</span></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="overview-section" style="padding:70px 24px; background:var(--white);">
+  <div class="container-wide">
+    <p class="section-label">Your Stays</p>
+    <h2 class="section-title">Hotels <em>&amp; Accommodations</em></h2>
+    <table class="itinerary-table" style="margin-top:40px;">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Hotel</th>
+          <th>Room</th>
+          <th>Meal Plan</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-location">Paro</span></td>
+          <td class="td-hotel">Amankora Paro</td>
+          <td>Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>1 Night</strong></td>
+        </tr>
+        <tr>
+          <td><span class="td-location">Haa</span></td>
+          <td class="td-hotel">SANGWA Camp</td>
+          <td>Tented Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>1 Night</strong></td>
+        </tr>
+        <tr>
+          <td><span class="td-location">Thimphu</span></td>
+          <td class="td-hotel">Amankora Thimphu</td>
+          <td>Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>2 Nights</strong></td>
+        </tr>
+        <tr>
+          <td><span class="td-location">Gangtey</span></td>
+          <td class="td-hotel">Amankora Gangtey</td>
+          <td>Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>3 Nights</strong></td>
+        </tr>
+        <tr>
+          <td><span class="td-location">Punakha</span></td>
+          <td class="td-hotel">Amankora Punakha</td>
+          <td>Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>2 Nights</strong></td>
+        </tr>
+        <tr>
+          <td><span class="td-location">Paro</span></td>
+          <td class="td-hotel">Amankora Paro</td>
+          <td>Suite</td>
+          <td>Breakfast &amp; Dinner</td>
+          <td><strong>2 Nights</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="highlights-section">
+  <div class="container-wide">
+    <p class="section-label">Signature Experiences</p>
+    <h2 class="section-title">Highlights</h2>
+    <div class="highlights-grid">
+      <div class="highlight-item"><span class="highlight-text">Paro Rinpung Dzong — gateway fortress and symbol of Bhutanese spiritual unity</span></div>
+      <div class="highlight-item"><span class="highlight-text">Chelela Pass at 3,999m — Bhutan's highest motorable pass with panoramic Himalayan views</span></div>
+      <div class="highlight-item"><span class="highlight-text">SANGWA Camp, Haa — candlelit ruins, archery, sacred dance &amp; riverside hot stone baths</span></div>
+      <div class="highlight-item"><span class="highlight-text">Traditional natural dyeing and weaving with a mother-daughter duo of preservationists</span></div>
+      <div class="highlight-item"><span class="highlight-text">Buddha Dordenma — inside one of the world's largest sitting Buddha statues at 54 metres</span></div>
+      <div class="highlight-item"><span class="highlight-text">Changangkha hike — two hours through blue pine forests with views over Thimphu Valley</span></div>
+      <div class="highlight-item"><span class="highlight-text">Evening prayers with nuns at the 1976 nunnery — chanting, meditation and ritual</span></div>
+      <div class="highlight-item"><span class="highlight-text">Gangtey Monastery — the Pema Lingpa tradition and winter home of black-necked cranes</span></div>
+      <div class="highlight-item"><span class="highlight-text">Longtay Trail hike through pine, juniper and rhododendron above Phobjikha Valley</span></div>
+      <div class="highlight-item"><span class="highlight-text">Punakha Dzong — architectural masterpiece at the confluence of two sacred rivers</span></div>
+      <div class="highlight-item"><span class="highlight-text">Khamsum Yuelley Monastery hike &amp; gentle glacier river rafting on the Mo Chhu</span></div>
+      <div class="highlight-item"><span class="highlight-text">Tiger's Nest Trek — the legendary Taktsang Monastery perched at 3,120 metres</span></div>
+    </div>
+  </div>
+</section>
+<section class="day-card" id="day1">
+    <div class="day-image" style="background-image:url('images/bh-paro.jpg'); background-position: center center;"></div>
+    <div class="day-content">
+      <div class="day-number">01</div>
+      <div class="day-label">Day 01 · Arrival</div>
+      <h2 class="day-title">Paro — Gateway to the Kingdom</h2>
+      <div class="day-meals"><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        Touch down at the enchanting Paro International Airport at 2,235 metres. A personal guide and driver will greet you with a VIP meet-and-greet service and escort you through the formalities.
+
+<strong>Paro Rinpung Dzong</strong> — Explore this magnificent fortress-monastery at the confluence of the Mo Chhu and Pho Chhu rivers — an architectural masterpiece featuring intricate wood carvings, vibrant murals, and the stunning Hundred-Pillar Hall. It is deeply significant as a symbol of Bhutan's defence and spiritual unity, and a must-visit for history and photography enthusiasts. <em>Approx. 1–1.5 hours</em>
+
+Lunch at a local restaurant. Transfer to the hotel (15 minutes to town, 45 minutes to hotel).
+
+Check in at Amankora Paro and rest. Dinner at the hotel.
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">Amankora Paro</div>
+      <div class="hotel-room">Suite · Paro · 2,250m · Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day2">
+    <div class="day-image" style="background-image:url('images/bh-haa.jpg'); background-position: center center;"></div>
+    <div class="day-content">
+      <div class="day-number">02–03</div>
+      <div class="day-label">Days 02–03 · The Hidden Valley</div>
+      <h2 class="day-title">Haa — SANGWA Camp &amp; Ancient Forests</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        <strong>Day 02: Paro — Haa Valley</strong>
+
+Breakfast at the hotel. Transfer to Haa Valley. <em>Approx. 2.5 hours</em>
+
+<strong>Chelela Pass at 3,999m</strong> — Bhutan's highest motorable pass, lying between Paro and Haa Valley, offers stunning views of snow-capped Himalayan mountains including Mount Jomolhari. Known for its prayer flags fluttering in the wind, beautiful rhododendron forests, and a peaceful atmosphere.
+
+<strong>Hike down to the valley</strong> — Descend into the pristine Haa Valley through pine and rhododendron forests. <em>Approx. 1.5 hours · Easy</em>
+
+Lunch at a farm home — taste Hoentay, a local Haa delicacy. Transfer to SANGWA Camp.
+
+<strong>SANGWA Camp Experiences:</strong>
+Welcome by Haaps with songs and dances from the village · Traditional Bhutanese games, archery, and darts · The Chundu sacred dance, performed by a few remaining elder villagers · Forested camp massages, riverside hot stone baths, and river ice plunges · Personalised astrology readings with a reincarnated monk · Evening candlelit dining at the ancient ruins · Bhutanese whiskey tasting around a bonfire · After-dark wildlife tracking in the Himalayan forests
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 03: Morning at SANGWA — Transfer to Thimphu</strong>
+
+Morning yoga and forest bathing. Riverside breakfast.
+
+Participate in the ancient art of traditional textile natural dyeing and weaving, guided by a mother-daughter duo of preservationists, amidst the enchanting forests. Depart camp via bike or vehicle.
+
+<div class="travel-info">
+  <span><strong>Transfer:</strong> Haa — Thimphu | Approx. 3.5 hours</span>
+</div>
+
+Check in at Amankora Thimphu and rest. Dinner at the hotel.
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">SANGWA Camp</div>
+      <div class="hotel-room">Tented Suite · Haa Valley · 3,056m · Breakfast &amp; Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day3">
+    <div class="day-image" style="background-image:url('images/bh-thimphu.jpg'); background-position: center top;"></div>
+    <div class="day-content">
+      <div class="day-number">03–04</div>
+      <div class="day-label">Days 03–04 · The Living Capital</div>
+      <h2 class="day-title">Thimphu — Statues, Spirituality &amp; Art</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        <em>Day 03 evening: Arrive and check in at Amankora Thimphu.</em>
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 04: Thimphu</strong>
+
+Breakfast at the hotel.
+
+<strong>Third King's Holy Memorial</strong> — Pay respects at this landmark stupa built in 1974 to honour the third Druk Gyalpo, Jigme Dorji Wangchuck (1928–1972). Adorned with golden spires and bells, its white façade, intricate murals, and spiritual ambiance embody Bhutanese heritage as locals spin prayer wheels and chant mantras. <em>Approx. 30–40 minutes</em>
+
+<strong>Buddha Dordenma Statue</strong> — Go inside one of the world's largest sitting Buddha statues. Standing 54 metres tall, made of bronze and gilded in gold, it overlooks Thimphu Valley with radiant presence. Built to commemorate the fourth King's 60th birthday, fulfilling ancient prophecies predicting a great Buddha to bring peace and happiness to the region. <em>Approx. 45 minutes–1 hour</em>
+
+<strong>Changangkha Trail Hike</strong> — A 2-hour hike through a beautiful blue pine forest with great views of Thimphu Valley, originally designed as a cycling trail and created to celebrate the 60th birthday of Bhutan's fourth king. <em>Moderate</em>
+
+Lunch at The Pema Bistro. Explore Bhutan's 13 traditional arts at the national art school — Zorig Chusum — meeting skilled artisans and witnessing how these ancient crafts continue today. <em>Approx. 45 minutes</em>
+
+<strong>Evening Prayers at the Nunnery</strong> — Join or observe nuns in their evening prayers, including chanting, meditation, and traditional Buddhist rituals. The nunnery was built in 1976 by Drubthob Rikey Jadrel and is home to approximately 60 nuns. <em>Approx. 45 minutes–1 hour</em>
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">Amankora Thimphu</div>
+      <div class="hotel-room">Suite · Thimphu · 2,350m · Breakfast &amp; Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day4">
+    <div class="day-image" style="background-image:url('images/bh-gangtey.jpg'); background-position: center top;"></div>
+    <div class="day-content">
+      <div class="day-number">05–07</div>
+      <div class="day-label">Days 05–07 · The Crane Valley</div>
+      <h2 class="day-title">Gangtey — Monasteries, Meadows &amp; Mountains</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        <strong>Day 05: Thimphu — Gangtey</strong>
+
+Breakfast at the hotel. Transfer to Gangtey. <em>Approx. 5 hours</em>
+
+<strong>Dochula Pass at 3,100m</strong> — Find solitude in serene meditation caves and enjoy panoramic Himalayan views.
+
+<strong>Lamperi Royal Botanical Park</strong> — Bhutan's first botanical park, spanning 47 square miles with 46 species of rhododendrons. Plant a tree sapling with Green Bhutan to offset your carbon footprint.
+
+Lunch at Lobesa. <strong>Chimi Lhakhang — Fertility Temple</strong> — A 30-minute walk to this unique spiritual site linked to the Divine Madman, known for its fertility blessings and scenic surroundings.
+
+<strong>Smoke Offering at Lawala Pass at 3,250m</strong> — A traditional Riwo Sangchoed offering of burning juniper and herbs, honouring the mountain spirits and seeking blessings for safe travels.
+
+<strong>Evening Prayer at Gangtey Shedra</strong> — Join the monks for their evening prayer, including chanting, meditation, and traditional Buddhist rituals.
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 06: Longtay Trail</strong>
+
+Breakfast at the hotel. Transfer to Khumbu village. <em>20 minutes</em>
+
+<strong>Longtay Trail Hike — 6km</strong> — An easy to moderate trail through pine, juniper, magnolia, and rhododendron forests, starting above Kumbu village near Gangtey Monastery. Offers stunning views of Gangtey Monastery, Phobjikha Valley, and Longtey Valley. <em>3–4 hours</em>
+
+Packed lunch at Jigche La Pass at 3,360m. Meet the car and return to the hotel.
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 07: Gangtey Monastery &amp; Taphu</strong>
+
+Breakfast at the hotel. <strong>Gangtey Goenba Monastery</strong> — The main centre of the Pema Lingpa tradition of the Nyingma school of Buddhism, built in the 17th century and home to the 9th reincarnation of Terton Pema Lingpa. Every winter, Black-Necked Cranes circle the monastery before settling in the valley.
+
+<strong>Gangtey Nature Trail</strong> — A peaceful 1.5-hour silent hike along flat ground from the 17th-century monastery through grassy fields, farmhouses, and dense pine forests to the open valley. <em>Easy</em>
+
+Lunch at a farm home. <strong>Bike to Taphu Monastery — 9km</strong> — Over 81 years old, blessed by Terton Pema Lingpa and Drukpa Kunley in the 15th century. Named "Flying Mountain" by Drukpa Kunley, inspired by the hill's movement as he approached.
+
+<strong>Tshewang Prayer Ceremony</strong> — A blessing for long life with monks, lamas, and teachers, praying for personal strength and a healthy, fulfilling life.
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">Amankora Gangtey</div>
+      <div class="hotel-room">Suite · Gangtey · 3,000m · Breakfast &amp; Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day5">
+    <div class="day-image" style="background-image:url('images/bh-punakha.jpg'); background-position: center center;"></div>
+    <div class="day-content">
+      <div class="day-number">08–09</div>
+      <div class="day-label">Days 08–09 · The Warm Valley</div>
+      <h2 class="day-title">Punakha — Dzongs, Rivers &amp; Sacred Paths</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        <strong>Day 08: Gangtey — Punakha</strong>
+
+Breakfast at the hotel. Transfer to Punakha. <em>Approx. 3 hours</em>
+
+Lunch at a local restaurant.
+
+<strong>Bhutan's Longest Suspension Bridge</strong> — Cross this 180-metre bridge spanning the Pho Chhu River, linking Punakha Dzong with nearby villages, adorned with thousands of fluttering prayer flags. <em>Approx. 30 minutes</em>
+
+<strong>Punakha Dzong</strong> — Explore this architectural masterpiece at the confluence of the Mo Chhu and Pho Chhu rivers — the "Mother" and "Father" rivers. Accessed via the Bazam Bridge, the dzong features intricate wood carvings, vibrant murals, and the magnificent Hundred-Pillar Hall. <em>Approx. 1–1.5 hours</em>
+
+Check in at Amankora Punakha followed by dinner.
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 09: Hike, Raft &amp; Bike</strong>
+
+Breakfast at the hotel.
+
+<strong>Khamsum Yuelley Monastery Hike</strong> — Start from the Amankora hotel and hike to this extraordinary stupa — a great example of traditional Bhutanese architecture that took Bhutanese carpenters, painters, and sculptors over nine years to complete. Built to offer divine protection and bring peace and harmony to the world. <em>Approx. 2 hours · Easy</em>
+
+<strong>Glacier River Journey by Raft</strong> — A gentle 6 km rafting journey along the lower Mo Chhu River, ideal for all levels. The lower section provides a relaxing one-hour journey, with occasional spring currents raising it from Class I to Class II.
+
+Lunch at a local restaurant. Bike back to the hotel. <em>Approx. 1 hour</em>
+
+Spa and massage. Dinner at the hotel.
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">Amankora Punakha</div>
+      <div class="hotel-room">Suite · Punakha · 1,200m · Breakfast &amp; Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day6">
+    <div class="day-image" style="background-image:url('images/bh-tigernest.jpg'); background-position: center center;"></div>
+    <div class="day-content">
+      <div class="day-number">10–11</div>
+      <div class="day-label">Days 10–11 · Return to Paro</div>
+      <h2 class="day-title">Paro — Lungchutse &amp; Tiger's Nest</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span><span class="meal-badge meal-d">D</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        <strong>Day 10: Punakha — Paro via Lungchutse</strong>
+
+Breakfast at the hotel. Transfer to Paro. <em>Approx. 3.5 hours with a stop at Dochula Pass</em>
+
+<strong>Lungchutse Monastery Hike at 3,566m</strong> — Stop at Dochula Pass to hike this 6km trail through pine forests, meadows, and small streams. Along the way, gain amazing views of the Himalayan mountains and surrounding valleys. At the summit, the peaceful monastery offers a transcendent panorama of Bhutan's natural beauty. <em>Approx. 3 hours · Moderate</em>
+
+Packed lunch at the monastery. Hike back to Tashigang Goenba. <em>Approx. 1.5 hours</em>
+
+Meet the car and continue to Paro. Check in at Amankora Paro followed by dinner.
+
+<div class="day-divider" style="margin:24px 0;"></div>
+
+<strong>Day 11: Tiger's Nest Trek</strong>
+
+Early breakfast at the hotel. Transfer to Ramthangkha Base. <em>20 minutes</em>
+
+<strong>Taktsang Monastery — Tiger's Nest at 3,120m</strong> — Embark on the iconic trek to this legendary monastery clinging to a sheer cliff 900 metres above the Paro valley floor. The legend dates back to 747 AD, when Guru Padmasambhava rode a tigress to the cliff face to meditate and subdue evil spirits, manifesting in eight forms. He meditated for three years, three months, three weeks, and three days — revealing hidden teachings for the benefit of all beings. <em>Approx. 3 hours · Moderate to Difficult</em>
+
+Enter the sacred cave beneath the monastery. <strong>Meditate with a high lama</strong> at Tiger's Nest — the monastery's quiet and holy atmosphere makes this a deeply special and refreshing experience.
+
+<strong>Comfort Picnic</strong> — A carefully curated picnic set in a beautiful natural setting, with soft cushions, traditional Bhutanese touches, and homemade Bhutanese and international dishes prepared with fresh local ingredients by a MyBhutan village chef.
+
+Return to the hotel. Spa and massages. Dinner at the hotel.
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">Amankora Paro</div>
+      <div class="hotel-room">Suite · Paro · 2,250m · Breakfast &amp; Dinner</div>
+    </div>
+    </div>
+  </section>
+<section class="day-card" id="day7">
+    <div class="day-image" style="background-image:url('images/bh-departure.jpg'); background-position: center center;"></div>
+    <div class="day-content">
+      <div class="day-number">12</div>
+      <div class="day-label">Day 12 · Farewell</div>
+      <h2 class="day-title">Paro — Departure</h2>
+      <div class="day-meals"><span class="meal-badge meal-b">B</span></div>
+      <div class="day-divider"></div>
+      <div class="day-body">
+        Breakfast at the hotel. Transfer to Paro International Airport in time for your departure flight.
+
+As you leave the Hidden Kingdom, carry with you the stillness of ancient forests, the warmth of its people, the echoes of monastic chants, and the memory of a land that has chosen to measure its wealth not in numbers — but in happiness.
+
+<em>End of Services</em>
+      </div>
+    <div class="hotel-block">
+      <div class="hotel-label">Hotel</div>
+      <div class="hotel-name">On Board</div>
+      <div class="hotel-room">Paro International Airport · Departure</div>
+    </div>
+    </div>
+  </section>
+<section class="notes-section">
+  <div class="container-wide">
+    <p class="section-label">Before You Go</p>
+    <h2 class="section-title">Important <em>Notes</em></h2>
+    <div class="notes-grid">
+    <div class="note-card">
+      <div class="note-card-title">Bhutan Flights</div>
+      <div class="note-card-text">Direct flights to Paro (PBH) operate on select days only. Please confirm your travel dates with us well in advance to ensure availability and seamless connections.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-title">Altitude &amp; Fitness</div>
+      <div class="note-card-text">Thimphu (2,350m), Paro (2,250m) and Gangtey (3,000m) require acclimatisation. Allow time on arrival. The Tiger's Nest trek is moderate to difficult — a reasonable level of fitness is recommended.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-title">Check-In &amp; Check-Out</div>
+      <div class="note-card-text">Standard hotel check-in is 14:00. Standard check-out is 12:00. Early check-in and late check-out are subject to availability and may incur additional fees.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-title">Religious Sites</div>
+      <div class="note-card-text">Bhutan's monasteries and temples are active places of worship. Please dress modestly — covering shoulders and knees. Remove footwear before entering sacred spaces. Photography restrictions apply inside monasteries.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-title">Gratuities</div>
+      <div class="note-card-text">Gratuities for guides and drivers are at your discretion. We recommend presenting tips in an envelope at the end of your journey as a token of appreciation.</div>
+    </div>
+    <div class="note-card">
+      <div class="note-card-title">Travel Times</div>
+      <div class="note-card-text">All travel times are approximate and subject to road and weather conditions in the mountains. Please allow flexibility in your schedule, particularly on high mountain passes.</div>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="52" height="52" style="display:block;margin:0 auto 8px;">
+        <circle cx="80" cy="80" r="74" fill="none" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="80" cy="80" r="68" fill="none" stroke="#ffffff" stroke-width="0.5"/>
+        <ellipse cx="80" cy="78" rx="38" ry="40" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+        <path d="M 62,44 L 80,112 L 98,44" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="square"/>
+      </svg>
+  </div>
+  <p class="footer-text">
+    <span class="footer-gold">Unveiling Hidden Heritage · A Bhutan Journey</span><br>
+    11 Nights · 12 Days · Bhutan<br>
+    <br>
+    Prepared by OV Holidays
+  </p>
+</footer>
+
+</body>
+</html>
